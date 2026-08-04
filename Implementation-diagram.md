@@ -56,4 +56,4 @@ In the case of the training modules, the target processed time series will be lo
 
 ## Other
 
-- `UltimateDataLoader`: Loads every raw data
+- `UltimateDataLoader`: Loads every raw data.
