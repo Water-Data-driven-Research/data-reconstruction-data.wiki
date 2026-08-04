@@ -1,4 +1,4 @@
-[implementation diagram](adatbetoltes.drawio.png)
+![implementation diagram](imgs/adatbetoltes.drawio.png)
 
 # Overview
 
