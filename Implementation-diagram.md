@@ -1,1 +1,59 @@
-...
+[implementation diagram](adatbetoltes.drawio.png)
+
+# Overview
+
+The `DataLoader` (Abstract) class is the base of the whole data loading system. Since it's an abstract class, it cannot be instantiated, it can only be inherited: every algorithm has its own data loader class derived from `DataLoader`. Each one of these is designed to serve the given algorithm with the required information using the `load_data` method.
+
+The `load_data` methods are different due to the various data dependencies of each algorithm. Every derived `DataLoader` class stores the loaded time series in the same data structure to ensure consistency.
+
+These `DataLoader` classes are responsible for keeping the date formats consistent and rounding the numbers to integers. Every other algorithm-specific data transformation will happen in the `DataPreprocessor` classes.
+
+For the sake of system integrity, the derived `DataLoader` classes don't return any values. Rather, they store the data structures as instance variables. This way, we don't provide the raw data as arguments, we just pass the appropriate `DataLoader` instance to the algorithm or preprocessor.
+
+In the case of the training modules, the target processed time series will be loaded with the static `load_f_data` method in the `DataLoader` class.
+
+# Description of classes
+
+## Rule-based algorithms
+
+- `RuleMLDataLoader`: This class is inherited by both loaders, and it doesn't load anything, just serves as a base for the other two data loaders.
+
+- `CrawlDataLoader`: Loads data for the crawl algorithm. Loads the following:
+  - Neighboring stations' detected time series
+- `SawtoothDataLoader`: Loads data for the saw tooth algorithm. Loads the following:
+  - Neighboring stations' registered time series
+
+## Deep Learning algorithm
+
+- `DLModelDataLoader`: Loads data for the Deep Learning algorithm (inference only). Loads the following:
+  - Target station's registered time series
+  - Neighboring stations' *(milyen?)* time series
+
+- `DLEvaluatorDataLoader`: Loads data for the evaluation of a Deep Learning model. Loads the following:
+  - Target station's registered and processed time series
+  - Result of the Deep Learning algorithm
+
+## Evaluation
+
+- `ResultDataLoader`: Loads results of algorithms for unsupervised evaluation
+- `UnsupervisedEvalDataLoader`: Loads data for unsupervised evaluation. Loads the following:
+  - Results of algorithms (using `ResultDataLoader`)
+  - Target station's registered time series 
+  - Neighboring stations' processed time series
+- `SupervisedEvalDataLoader`: Loads data for supervised evaluation. Loads the following:
+  - Target station's registered and processed time series
+  - Neighboring stations' *(milyen?)* time series
+- `DischargeDataLoader`: Loads necessary data for the discharge calculation
+  - Target station's *(milyen?)* time series
+  - Neighboring stations' *(milyen?)* time series
+  - Null points and river kilometers for the target and neighboring stations
+  - All water discharge time series
+  - KH curve data *(a measured (fixed) dependence between the water level and the K number)*
+- `EvaluatorData`: Loads necessary data for the discharge evaluation
+  - Calculated discharge time series of the target station
+  - Sum of the upstream discharges
+  - Sum of the downstream discharges
+
+## Other
+
+- `UltimateDataLoader`: Loads every raw data
