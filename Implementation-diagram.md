@@ -14,6 +14,25 @@ In the case of the training modules, the target processed time series will be lo
 
 # Description of classes
 
+## The base data loader
+The base data loader class has the following functions:
+
+- **constructor:**
+  - `self.data`
+  - `self.t_delta `
+  - `self.d_nature_dict` (test or train)
+  - `self.fill_methods` (it contains the fill methods in a dict with the data types as the keys)
+- **member function:**
+    - `load_data` (abstract)
+    - `load_data_basic` (This is the basic load_data method. It's used in ML, TA, Crawl)
+    - `load_p_data` (loads the target processed data)
+    - `load_file` (loads the file and reads its specs for data loading)
+- **static methods:**
+    - `r_p_fill` (fills the registered and processed data)
+    - `de_fill` (fills the detected data properly)
+    - `di_fill` (fills the discharge data properly)
+    - `save_output_data` (saves the output data into the original .json format, as we got it)
+
 ## Rule-based algorithms
 
 - `RuleMLDataLoader`: This class is inherited by both loaders, and it doesn't load anything; it just serves as a base for the other two data loaders.
@@ -48,10 +67,6 @@ In the case of the training modules, the target processed time series will be lo
   - Null points and river kilometers for the target and neighboring stations
   - All water discharge time series
   - KH curve data *(a measured (fixed) dependence between the water level and the K number)*
-- `EvaluatorData`: Loads necessary data for the discharge evaluation. Loads the following:
-  - Calculated discharge time series of the target station
-  - Sum of the upstream discharges
-  - Sum of the downstream discharges
 
 ## Other
 
