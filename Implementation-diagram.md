@@ -38,7 +38,7 @@ The base data loader class has the following functions:
 - `RuleMLDataLoader`: This class is inherited by both loaders, and it doesn't load anything; it just serves as a base for the other two data loaders.
 - `CrawlDataLoader`: Loads data for the crawl algorithm. Loads the following:
   - Neighboring stations' detected time series
-- `SawtoothDataLoader`: Loads data for the saw tooth algorithm. Loads the following:
+- `SawtoothDataLoader`: Loads data for the sawtooth algorithm. Loads the following:
   - Neighboring stations' registered time series
 
 ## Deep Learning algorithm
