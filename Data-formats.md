@@ -5,7 +5,7 @@ This is documentation of all the raw, unprocessed data loaded by the data loader
 ## File Naming Convention:
 
 Metadata (station ID, data type, and time period) is encoded in the file name following this pattern:
-`[Nature][Type]_00[StationCode]_[StartTime]_[EndTime].json` (e.g., `tf_002222_2010-01_2022-12.json`)
+`[Nature][Type]_[StationCode]_[StartTime]_[EndTime].json` (e.g., `tf_002222_2010-01_2022-12.json`)
 
 Nature: 
 - t (test)
