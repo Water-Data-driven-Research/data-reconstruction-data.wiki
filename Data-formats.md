@@ -4,17 +4,17 @@ This is documentation of all the raw, unprocessed data loaded by the data loader
 
 ## File Naming Convention:
 
-Metadata (station ID, data type, and time period) is encoded in the file name following this pattern:
-`[Nature][Type]_[StationCode]_[StartTime]_[EndTime].json` (e.g., `tf_002222_2010-01_2022-12.json`)
+Metadata is encoded in the file name following this pattern:
+`[Train type][Data type]_[StationCode]_[StartTime]_[EndTime].json` (e.g., `tf_002222_2010-01_2022-12.json`)
 
-Nature: 
+Train type: 
 - t (test)
 - l (train)
 
-Type:
+Data type:
 - r (registered)
 - f (processed)
-- e (detected)
+- e (observed)
 - v (calculated discharge)
 
 ## Example
