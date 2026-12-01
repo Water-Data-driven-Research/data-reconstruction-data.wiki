@@ -25,6 +25,8 @@ There are steps each time series data has to go through before reaching any algo
   - discharge data
 - `DataSaver`: Saves the preprocessed data as CSV in `data/csv`.
 
+More can be read about the structure and format of the saved files [here](https://github.com/Water-Data-driven-Research/data-reconstruction-data/wiki/Saved-and-loaded-data-structure).
+
 ## Rule-based algorithms
 
 - `RuleMLDataLoader`: This class is inherited by both loaders, and it doesn't load anything; it just serves as a base for the other two data loaders.
