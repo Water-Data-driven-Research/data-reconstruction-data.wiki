@@ -1,0 +1,1 @@
+This page contains information about the structure of existing and newly created folders, as well as saved data.
